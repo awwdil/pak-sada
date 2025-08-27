@@ -3,7 +3,22 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f9fafb;
+:root {
+  --bg: 255 255 255;
 }
+html, body {
+  @apply bg-white text-gray-800 antialiased;
+}
+.container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+.glass {
+  @apply bg-white/60 backdrop-blur-md shadow-glass;
+}
+a {
+  @apply text-brand hover:text-brand-dark;
+}
+.prose p { @apply my-4 leading-relaxed; }
+.prose h2 { @apply text-2xl font-semibold mt-6 mb-2; }
+.prose h3 { @apply text-xl font-semibold mt-5 mb-2; }
+.prose img { @apply rounded-2xl shadow; }

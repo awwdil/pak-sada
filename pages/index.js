@@ -1,67 +1,41 @@
+import Layout from "@/components/Layout";
+import Sidebar from "@/components/Sidebar";
+import ArticleCard from "@/components/ArticleCard";
+import SEO from "@/components/SEO";
+import { articles } from "@/data/articles";
 
-import Image from "next/image";
-
-export default function Home() {
-  const articles = [
-    {
-      id: 1,
-      title: "AI Revolution: Pakistan Launches National AI Policy",
-      description: "Pakistan unveils its first AI policy to boost innovation and create 500,000 jobs by 2030.",
-      image: "/ai-policy.jpg",
-    },
-    {
-      id: 2,
-      title: "Flood Warning: NDMA Issues High Alert",
-      description: "NDMA warns of possible flash floods due to heavy monsoon rains starting next week.",
-      image: "/flood-warning.jpg",
-    },
-    {
-      id: 3,
-      title: "Tech Boost: Google to Open AI Research Center in Pakistan",
-      description: "Google announces the opening of its first AI research center in Pakistan to empower developers.",
-      image: "/google-center.jpg",
-    },
-  ];
+export default function Home(){
+  const hero = articles[0];
+  const rest = articles;
 
   return (
-    <div className="bg-gray-50 min-h-screen">
-      {/* Header */}
-      <header className="bg-white shadow-md py-4">
-        <div className="container mx-auto flex justify-between items-center px-4">
-          <h1 className="text-2xl font-bold text-green-700">Pak Sada</h1>
-          <p className="text-gray-600">AI-Powered News & Insights</p>
-        </div>
-      </header>
-
-      {/* Articles */}
-      <main className="container mx-auto px-4 py-8">
-        <h2 className="text-xl font-semibold mb-6">Latest News</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {articles.map((article) => (
-            <div key={article.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
-              <Image
-                src={article.image}
-                alt={article.title}
-                width={500}
-                height={300}
-                className="object-cover"
-              />
-              <div className="p-4">
-                <h3 className="text-lg font-semibold">{article.title}</h3>
-                <p className="text-gray-600 text-sm mt-2">{article.description}</p>
+    <Layout>
+      <SEO title="Home" description="Premium, minimal news for Pakistan — tech, climate, policy, and innovation." image={hero.image} />
+      <section className="container mt-6">
+        {/* Hero */}
+        <div className="grid lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2">
+            <div className="rounded-3xl overflow-hidden relative shadow-lg">
+              <img src={hero.image} alt={hero.title} className="h-[360px] w-full object-cover"/>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+              <div className="absolute bottom-0 p-6 text-white">
+                <div className="text-xs opacity-90">{new Date(hero.date).toLocaleDateString()}</div>
+                <h1 className="text-2xl sm:text-3xl font-bold drop-shadow">{hero.title}</h1>
+                <p className="max-w-2xl mt-2 opacity-95">{hero.description}</p>
+                <a href={`/articles/${hero.slug}`} className="inline-block mt-3 px-4 py-2 rounded-xl bg-white/90 text-gray-900 font-medium backdrop-blur hover:bg-white">Read More</a>
               </div>
             </div>
-          ))}
+          </div>
+          <div>
+            <Sidebar />
+          </div>
         </div>
-      </main>
 
-      {/* Footer */}
-      <footer className="bg-gray-800 text-gray-300 py-4 mt-8">
-        <div className="container mx-auto text-center">
-          <p>© 2025 Pak Sada. All Rights Reserved.</p>
-          <p className="text-sm mt-1">Disclaimer: This platform repurposes public news content with AI enhancements.</p>
+        {/* Grid */}
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {rest.map(a => <ArticleCard key={a.slug} article={a} />)}
         </div>
-      </footer>
-    </div>
+      </section>
+    </Layout>
   );
 }
